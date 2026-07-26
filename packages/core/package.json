@@ -1,6 +1,6 @@
 {
   "name": "@geowirehq/core",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "GeoWire core — multi-provider geo pipeline: search, directions, isochrones, area analysis, merge/dedup, cost budgets, policy engine",
   "keywords": [
     "geocoding",

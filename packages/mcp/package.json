@@ -1,6 +1,6 @@
 {
   "name": "@geowirehq/mcp",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "mcpName": "io.github.geowire/geowire",
   "description": "GeoWire MCP server — place search, geocoding, directions, isochrones & area analysis over 10 map providers (no API key to start)",
   "keywords": [
