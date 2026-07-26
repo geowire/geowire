@@ -1,7 +1,18 @@
 {
   "name": "@geowirehq/cli",
-  "version": "0.6.0",
-  "description": "GeoWire CLI — zero-config geo API server, one-shot search, provider setup wizard",
+  "version": "0.6.1",
+  "description": "GeoWire CLI — zero-config geo API server, one-shot place search, directions & routing from the terminal",
+  "keywords": [
+    "geocoding",
+    "places",
+    "maps",
+    "directions",
+    "openstreetmap",
+    "cli",
+    "geospatial",
+    "location-intelligence",
+    "mcp"
+  ],
   "license": "Apache-2.0",
   "type": "module",
   "publishConfig": {
