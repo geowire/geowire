@@ -24,7 +24,7 @@ const FIELD_ALIASES: Record<string, string[]> = {
   lat: ["latitude", "lat"],
   lon: ["longitude", "lon", "lng", "long"],
   hours: ["opening_hours", "hours", "opening", "open_hours"],
-  categories: ["category", "categories", "type", "types"],
+  categories: ["category", "categories", "type", "types", "kind"],
 };
 
 function pick(record: Record<string, string>, field: string): string | undefined {

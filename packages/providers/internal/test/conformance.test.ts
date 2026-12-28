@@ -81,6 +81,36 @@ X1,카페 A,37.5,127.0,"cafe,coffee"`);
     expect(index.places[0]!.categories).toEqual(["cafe", "coffee"]);
   });
 
+  it("kind 컬럼의 여러 카테고리를 파싱하고 카테고리로 검색한다", () => {
+    const records = parseCsvRecords(`name,lat,lng,kind
+샘플 A,0,0,"cafe, bakery; tea | coffee"
+샘플 B,0,0,bookstore`);
+    const index = new StoreIndex(records);
+    expect(index.places[0]!.categories).toEqual(["cafe", "bakery", "tea", "coffee"]);
+
+    const matches = index.search({ query: "샘플", categories: ["tea"], limit: 10 });
+    expect(matches.map((p) => p.name)).toEqual(["샘플 A"]);
+  });
+
+  it("기존 카테고리 별칭에 값이 없을 때만 kind를 사용한다", () => {
+    const records = parseCsvRecords(`name,lat,lng,kind,types,type,categories,category
+A,0,0,cafe,park,shop,bakery,library
+B,0,0,cafe,park,shop,bakery,
+C,0,0,cafe,park,shop,,
+D,0,0,cafe,park,,,
+E,0,0,cafe,,,,
+F,0,0,,,,,`);
+    const index = new StoreIndex(records);
+    expect(index.places.map((p) => p.categories)).toEqual([
+      ["library"],
+      ["bakery"],
+      ["shop"],
+      ["park"],
+      ["cafe"],
+      [],
+    ]);
+  });
+
   it("좌표/이름 없는 행은 건너뛴다", () => {
     const records = parseCsvRecords(`store_id,name,latitude,longitude
 A,이름있음,37.5,127.0
